@@ -7,12 +7,10 @@ import {
 	ScrollRestoration,
 } from "react-router";
 import { Suspense } from "react";
-import { useTranslation } from "react-i18next";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import type { Route } from "./+types/root";
 import "./app.scss";
-import "./i18n/i18n";
 import { fontsHref } from "./fonts";
 import { queryClient } from "./domain/queryClient";
 import styles from "./root.module.scss";
@@ -31,8 +29,6 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	// Re-render on language change so <Meta /> picks up the translated titles.
-	useTranslation();
 	return (
 		<html lang="en">
 			<head>
@@ -56,10 +52,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	const { t } = useTranslation();
 	return (
 		<QueryClientProvider client={queryClient}>
-			<Suspense fallback={<main className={styles.loadingMain}>{t("common.loading")}</main>}>
+			<Suspense fallback={<main className={styles.loadingMain}>Loading…</main>}>
 				<Outlet />
 			</Suspense>
 		</QueryClientProvider>
@@ -67,16 +62,15 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	const { t } = useTranslation();
-	let message = t("error.oops");
-	let details = t("error.unexpected");
+	let message = "Oops!";
+	let details = "An unexpected error occurred.";
 	let stack: string | undefined;
 
 	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? "404" : t("error.error");
+		message = error.status === 404 ? "404" : "Error";
 		details =
 			error.status === 404
-				? t("error.notFound")
+				? "The requested page could not be found."
 				: error.statusText || details;
 	} else if (import.meta.env.DEV && error && error instanceof Error) {
 		details = error.message;

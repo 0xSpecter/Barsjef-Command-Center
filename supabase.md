@@ -129,7 +129,6 @@ The examples below use the `profiles` table from step 4, where each row's
 
 ```ts
 import type { User } from "@supabase/supabase-js";
-import type { ParseKeys } from "i18next";
 import type { Database } from "./database.types";
 
 type Profiles = Database["public"]["Tables"]["profiles"];
@@ -143,7 +142,7 @@ export type AuthResult =
     | {
         success: false,
         field: AuthErrorField,
-        message: ParseKeys,
+        message: string,
         code: string,
     };
 ```
@@ -152,42 +151,39 @@ export type AuthResult =
 
 `app/domain/supabase/utils.ts`
 
-Auth errors return a translation key, not a message, so the form translates
-it with `t()` and it updates when the language changes. The keys live in
-`app/i18n/locales/`.
+Auth errors return a message the form can show as is.
 
 ```ts
 import {
     isAuthError,
     isAuthRetryableFetchError,
 } from "@supabase/supabase-js";
-import type { ParseKeys } from "i18next";
 import type { AuthErrorField, AuthResult } from "./types";
 
-type AuthError = { field: AuthErrorField, message: ParseKeys };
+type AuthError = { field: AuthErrorField, message: string };
 
 // Form-level errors, not tied to one input
-function root(message: ParseKeys): AuthError {
+function root(message: string): AuthError {
     return { field: "root", message };
 }
 
 const authErrors: Record<string, AuthError> = {
-    "email_address_invalid": { field: "email", message: "validation.email" },
-    "user_already_exists": { field: "email", message: "auth.emailInUse" },
-    "email_exists": { field: "email", message: "auth.emailInUse" },
-    "weak_password": { field: "password", message: "auth.weakPassword" },
-    "invalid_credentials": root("auth.invalidCredentials"),
-    "email_not_confirmed": root("auth.emailNotConfirmed"),
-    "over_request_rate_limit": root("error.tooManyRequests"),
-    "over_email_send_rate_limit": root("error.tooManyRequests"),
+    "email_address_invalid": { field: "email", message: "Enter a valid email address." },
+    "user_already_exists": { field: "email", message: "This email is already in use." },
+    "email_exists": { field: "email", message: "This email is already in use." },
+    "weak_password": { field: "password", message: "Choose a stronger password." },
+    "invalid_credentials": root("Wrong email or password."),
+    "email_not_confirmed": root("Confirm your email before signing in."),
+    "over_request_rate_limit": root("Too many attempts. Wait a moment and try again."),
+    "over_email_send_rate_limit": root("Too many attempts. Wait a moment and try again."),
 };
 
-const fallbackError = root("error.generic");
+const fallbackError = root("Something went wrong.");
 
 // Turns an auth error into a failed AuthResult
 export function toAuthError(error: unknown): AuthResult {
     if (isAuthRetryableFetchError(error)) {
-        return { success: false, code: "network", ...root("error.network") };
+        return { success: false, code: "network", ...root("Could not connect. Check your internet connection.") };
     }
     const code = (isAuthError(error) && error.code) || "unknown";
     return { success: false, code, ...(authErrors[code] ?? fallbackError) };
@@ -201,11 +197,9 @@ to find out which emails have accounts.
 In a form:
 
 ```tsx
-const { t } = useTranslation();
-
 const result = await logIn(email, password);
 if (!result.success) {
-    setError(result.field, { message: t(result.message) });
+    setError(result.field, { message: result.message });
 }
 ```
 
@@ -263,26 +257,25 @@ updates zero rows.
 `app/domain/supabase/utils.ts`
 
 Database errors have a `code` that is either a Postgres error code like
-`23505` or a PostgREST code like `PGRST116`. Map it to a translation key the
-same way as auth errors.
+`23505` or a PostgREST code like `PGRST116`. Map it to a message the same
+way as auth errors.
 
 ```ts
 import type { PostgrestError } from "@supabase/supabase-js";
-import type { ParseKeys } from "i18next";
 
-const dbErrors: Record<string, ParseKeys> = {
-    "42501": "error.forbidden", // Blocked by Row Level Security
-    "23505": "error.exists", // Unique constraint
-    "57014": "error.timeout", // Statement timeout
-    "PGRST116": "error.missing", // .single() found no row
-    "PGRST301": "error.unauthorized", // Invalid token
-    "PGRST303": "auth.sessionExpired", // Expired token
+const dbErrors: Record<string, string> = {
+    "42501": "You don't have access to this.", // Blocked by Row Level Security
+    "23505": "This already exists.", // Unique constraint
+    "57014": "The request took too long. Try again.", // Statement timeout
+    "PGRST116": "This no longer exists.", // .single() found no row
+    "PGRST301": "You need to sign in to continue.", // Invalid token
+    "PGRST303": "Your session has expired. Sign in again.", // Expired token
 };
 
-// Turns a caught database error into a translation key
-export function toDbError(error: unknown): ParseKeys {
+// Turns a caught database error into a message
+export function toDbError(error: unknown): string {
     const code = (error as Partial<PostgrestError> | null)?.code;
-    return (code && dbErrors[code]) || "error.generic";
+    return (code && dbErrors[code]) || "Something went wrong.";
 }
 ```
 
@@ -290,17 +283,15 @@ In a mutation:
 
 ```ts
 import { useMutation } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import { updateDbUser } from "./database";
 import { toDbError } from "./utils";
 
 export function useUpdateDbUser(id: string) {
-    const { t } = useTranslation();
     return useMutation({
         mutationFn: (name: string) => updateDbUser(id, { name }),
         onError: error => {
             // Show in a toast or next to the form
-            console.error(t(toDbError(error)));
+            console.error(toDbError(error));
         },
     });
 }

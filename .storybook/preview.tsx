@@ -2,7 +2,6 @@ import type { Preview } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router'
 import { withThemeByClassName } from '@storybook/addon-themes'
 import '../app/app.scss'
-import '../app/i18n/i18n'
 import { fontsHref } from '../app/fonts'
 
 // The app loads its fonts through root.tsx, which Storybook never renders.
