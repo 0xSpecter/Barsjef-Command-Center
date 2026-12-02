@@ -1,0 +1,31 @@
+@use "constants" as *;
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  @include hover-overlay;
+  @include focus-ring;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.moon {
+  fill: currentColor;
+}
+
+.ray {
+  stroke: currentColor;
+  stroke-linecap: round;
+}

@@ -1,0 +1,35 @@
+@use "constants" as *;
+@use "sass:map";
+
+.button {
+  border: 2px solid;
+  cursor: pointer;
+  transition: border-radius var(--duration-normal) var(--ease), border-color var(--duration-normal) var(--ease), background var(--duration-normal) var(--ease);
+
+  @include focus-ring(var(--text), 4px);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @include basic-colors;
+  @include basic-variants;
+  @include basic-rounded;
+  @include basic-shadows;
+  @include basic-texts;
+
+  // Padding grows with the font size.
+  @include sizes using ($key) {
+    font-size: map.get($size-map, $key);
+    padding: calc(map.get($size-map, $key) * 0.3) calc(map.get($size-map, $key) * 0.8);
+  }
+}
+
+.content {
+  pointer-events: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}

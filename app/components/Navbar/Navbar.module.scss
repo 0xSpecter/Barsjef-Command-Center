@@ -1,0 +1,75 @@
+@use "constants" as *;
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-navbar);
+  margin: $navbar-margin;
+  min-height: $navbar-height;
+  padding: 0.25rem 2rem;
+  border-radius: 0rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-md);
+
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 12px rgb(0 0 0 / calc(15% * var(--shadow-strength)));
+
+  @include phone {
+    padding-inline: var(--space-lg);
+  }
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--font-header);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+
+  @include phone {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    padding-block: var(--space-sm);
+
+    &.open {
+      display: flex;
+    }
+  }
+}
+
+.link,
+.menu {
+  padding: 0.4rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include hover-overlay;
+  @include focus-ring;
+}
+
+.link {
+  display: block;
+}
+
+.menu {
+  display: none;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  @include phone {
+    display: block;
+  }
+}

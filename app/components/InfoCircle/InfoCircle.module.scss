@@ -1,0 +1,52 @@
+@use "constants" as *;
+@use "sass:map";
+
+.infoCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  cursor: help;
+  // Muted until hovered or focused.
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @include focus-ring(var(--text));
+
+  @include basic-colors;
+  @include basic-variants;
+  @include basic-shadows;
+
+  // The surface colors are too faint for a ring and icon, so the default is the text color.
+  &.styling-default {
+    --color: var(--text);
+    --on-color: var(--background);
+  }
+
+  // Without a filled background the icon is the colored part, not the text color.
+  &.styling-outline,
+  &.styling-ghost {
+    color: var(--color);
+  }
+
+  @include sizes using ($key) {
+    width: calc(map.get($size-map, $key) * 1.25);
+  }
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
