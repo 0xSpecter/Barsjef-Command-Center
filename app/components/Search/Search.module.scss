@@ -1,0 +1,13 @@
+@use "constants" as *;
+
+.search {
+  padding: var(--space-md) 1.25rem;
+  border: 2px solid;
+
+  transition: border-radius var(--duration-normal) var(--ease), border-color var(--duration-normal) var(--ease), background var(--duration-normal) var(--ease);
+
+  @include basic-colors;
+  @include basic-variants;
+  @include basic-rounded;
+  @include basic-shadows;
+}
