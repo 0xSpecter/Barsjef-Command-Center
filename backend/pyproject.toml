@@ -1,0 +1,19 @@
+[project]
+name = "Backend"
+version = "0.1.0"
+
+dependencies = []
+
+[tool.basedpyright]
+#include = ["src"]
+exclude = ["**/__pycache__"]
+
+reportMissingImports = "error"
+reportMissingTypeStubs = false
+
+pythonVersion = "3.13"
+pythonPlatform = "Linux"
+
+verboseOutput = true
+
+typeCheckingMode = "off"

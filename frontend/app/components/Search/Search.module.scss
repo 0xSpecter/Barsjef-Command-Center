@@ -26,6 +26,7 @@
 
 .dropdown {
   position: absolute;
+  z-index: 1000;
   top: calc(100% + .5rem);
   left: 0;
 
@@ -40,7 +41,9 @@
   padding: .5rem;
 
   border: 2px solid var(--primary);
-  border-radius: 10px;
+  border-radius: 6px;
+
+  background: var(--surface);
 }
 
 .dropdownItem {
@@ -49,7 +52,7 @@
   min-width: 100%;
   cursor: pointer;
 
-  border-radius: 6px;
+  border-radius: 4px;
 
   text-wrap: nowrap;
 

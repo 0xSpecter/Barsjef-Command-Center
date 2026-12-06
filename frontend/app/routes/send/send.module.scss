@@ -23,6 +23,17 @@
   }
 }
 
+.optionContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: fit-content;
+  gap: .5rem;
+}
+
+.optionLabel {}
+
 .content {
   display: flex;
   flex-direction: column;
@@ -34,15 +45,15 @@
   overflow: scroll;
 }
 
-.search {
+.selectTemplate {
   width: 100%;
   height: fit-content;
-  padding: 1rem;
+  padding: 0 5rem;
 }
 
 .mail {
   width: 100%;
-  min-height: 10rem;
+  min-height: 40rem;
   height: fit-content;
   background: #55aaee50;
 }
