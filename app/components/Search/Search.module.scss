@@ -1,13 +1,75 @@
 @use "constants" as *;
 
 .search {
-  padding: var(--space-md) 1.25rem;
+  position: relative;
+
   border: 2px solid;
 
-  transition: border-radius var(--duration-normal) var(--ease), border-color var(--duration-normal) var(--ease), background var(--duration-normal) var(--ease);
+  width: 100%;
+
+  padding: .5rem .5rem;
 
   @include basic-colors;
   @include basic-variants;
   @include basic-rounded;
   @include basic-shadows;
+}
+
+.input {
+  appearance: none;
+  outline: none;
+  border: none;
+  background: none;
+  width: 100%;
+  height: 100%;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+
+  width: 100%;
+  overflow: scroll;
+
+  padding: .5rem;
+
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+}
+
+.dropdownItem {
+  padding: .6rem .8rem;
+  width: fit-content;
+  min-width: 100%;
+  cursor: pointer;
+
+  border-radius: 6px;
+
+  text-wrap: nowrap;
+
+  &:hover {
+    background: #fff1;
+  }
+}
+
+.selected {
+  background: #fff1;
+}
+
+.noMatches {
+  @extend .dropdownItem;
+
+  text-align: center;
+
+  background: #ff505015;
+
+  &:hover {
+    background: #ff505020;
+  }
 }

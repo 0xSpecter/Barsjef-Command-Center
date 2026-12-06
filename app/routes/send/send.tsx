@@ -19,6 +19,7 @@ const toOptions: Item[] = [
     { label: "løk@samfundet.no", matches: ["løk@samfundet.no", "lørdags-komitenen@samfundet.no"] },
     { label: "bragon@ntnu.stud.no" },
     { label: "jeg.er.en.random.car@gmail.com" },
+    { label: "smol linki" },
 ]
 
 export default function Send() {
@@ -32,6 +33,7 @@ export default function Send() {
                     current={to}
                     setCurrent={setTo}
                     items={toOptions}
+                    placeholder="Mail"
                 />
             </section>
             <section className={styles.content}>
