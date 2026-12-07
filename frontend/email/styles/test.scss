@@ -1,0 +1,10 @@
+@use "constants" as *;
+@use "mixins" as *;
+
+.test-container {
+  background: #333;
+  color: #ddd;
+  padding: 1rem;
+  font-size: 2rem;
+  font-style: italic;
+}

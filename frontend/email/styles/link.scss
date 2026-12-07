@@ -1,0 +1,7 @@
+@use "constants" as *;
+@use "mixins" as *;
+
+.link-anchor {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
