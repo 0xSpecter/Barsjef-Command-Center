@@ -51,7 +51,7 @@ ENV UV_PYTHON_PREFERENCE=only-system
 #   -x: Print each command before executing (for debugging)
 RUN set -eux && \
     apt-get update && \
-    apt-get install -y --no-install-recommends gcc libpq-dev && \
+    apt-get install -y --no-install-recommends gcc libc6-dev libpq-dev && \
     # Clean up apt cache to reduce image size
     rm -rf /var/lib/apt/lists/*
 

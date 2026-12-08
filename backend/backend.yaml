@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - ../.env
+      - .env
+    image: tempnett-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync+restart
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+        - action: rebuild
+          path: pyproject.toml
+        - action: rebuild
+          path: uv.lock
+    ports:
+      - '8000:8000'

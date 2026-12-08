@@ -1,0 +1,39 @@
+services:
+  frontend:
+    build: .
+    image: tempnett-frontend
+    env_file: ../.env
+    develop:
+      watch:
+        - action: sync+restart
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+    ports:
+      - '3000:3000'
+    command: npm run dev
+
+  storybook:
+    image: tempnett-frontend
+    depends_on:
+      - frontend
+    env_file: ../.env
+    develop:
+      watch:
+        - action: sync+restart
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+    ports:
+      - '6006:6006'
+    command: npm run storybook
