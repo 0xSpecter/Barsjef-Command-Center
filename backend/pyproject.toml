@@ -1,18 +1,19 @@
 [project]
-name = "Backend"
+name = "backend-django"
 version = "0.1.0"
-
-dependencies = []
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1.4",
+    "psycopg[c]>=3.3.10",
+]
 
 [tool.basedpyright]
-#include = ["src"]
 exclude = ["**/__pycache__"]
 
 reportMissingImports = "error"
 reportMissingTypeStubs = false
-
-pythonVersion = "3.13"
-pythonPlatform = "Linux"
 
 verboseOutput = true
 

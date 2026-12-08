@@ -1,6 +1,8 @@
 import Page from "~/components/Page/Page";
 import type { Route } from "./+types/templates";
 import styles from "./templates.module.scss"
+import { templates } from "~/../email/templates"
+import { renderEmail } from "~/../email/render";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -16,7 +18,9 @@ export default function Templates() {
                 Hero goes here
             </section>
             <section className={styles.content}>
-                Content here
+                {templates.map(({ name, component: Template }) => (
+                    <iframe key={name} title={name} srcDoc={renderEmail(<Template />)} />
+                ))}
             </section>
         </Page>
     )

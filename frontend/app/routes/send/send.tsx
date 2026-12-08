@@ -11,7 +11,13 @@ export function meta({ }: Route.MetaArgs) {
     ];
 }
 
-const mailOptions: Item[] = [
+const fromOptions: Item[] = [
+    { label: "sigurdrt@samfundet.no" },
+    { label: "mg-barsjef@samfundet.no" },
+    { label: "mg-web@samfundet.no" },
+] as const
+
+const toOptions: Item[] = [
     { label: "mg-web@samfundet.no" },
     { label: "mg-redda@samfundet.no" },
     { label: "mg-layout@samfundet.no" },
@@ -19,16 +25,17 @@ const mailOptions: Item[] = [
     { label: "løk@samfundet.no", matches: ["løk@samfundet.no", "lørdags-komitenen@samfundet.no"] },
     { label: "bragon@ntnu.stud.no" },
     { label: "jeg.er.en.random.car@gmail.com" },
-]
+] as const
 
 const templateOptions: Item[] = [
     { label: "Bli Hvit" },
     { label: "BSF Regning" },
     { label: "Signatur" },
     { label: "Faktura" },
-]
+] as const
 
 export default function Send() {
+    const [from, setFrom] = useState<Item | null>(null)
     const [to, setTo] = useState<Item | null>(null)
     const [template, setTemplate] = useState<Item | null>(null)
 
@@ -42,10 +49,10 @@ export default function Send() {
                         From
                     </span>
                     <Search
-                        current={to}
-                        setCurrent={setTo}
-                        items={mailOptions}
-                        placeholder="Mail"
+                        current={from}
+                        setCurrent={setFrom}
+                        items={fromOptions}
+                        placeholder="From"
                     />
                 </div>
                 <div className={styles.optionContainer}>
@@ -55,8 +62,8 @@ export default function Send() {
                     <Search
                         current={to}
                         setCurrent={setTo}
-                        items={mailOptions}
-                        placeholder="Mail"
+                        items={toOptions}
+                        placeholder="To"
                     />
                 </div>
             </section>
@@ -67,9 +74,9 @@ export default function Send() {
                             Template
                         </span>
                         <Search
-                            current={to}
-                            setCurrent={setTo}
-                            items={mailOptions}
+                            current={template}
+                            setCurrent={setTemplate}
+                            items={templateOptions}
                             placeholder="Mail"
                         />
                     </div>
