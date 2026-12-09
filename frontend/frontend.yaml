@@ -1,8 +1,13 @@
 services:
   frontend:
     build: .
+
     image: tempnett-frontend
-    env_file: ../.env
+
+    env_file:
+      - ../shared.env
+      - frontend.env
+
     develop:
       watch:
         - action: sync+restart
@@ -14,15 +19,25 @@ services:
           path: package.json
         - action: rebuild
           path: package-lock.json
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
     ports:
-      - '3000:3000'
+      - '${WEBSITE_PORT:-3000}:3000'
+
     command: npm run dev
 
   storybook:
+    build: .
+
     image: tempnett-frontend
-    depends_on:
-      - frontend
-    env_file: ../.env
+
+    env_file:
+      - ../shared.env
+      - frontend.env
+
     develop:
       watch:
         - action: sync+restart
@@ -34,6 +49,8 @@ services:
           path: package.json
         - action: rebuild
           path: package-lock.json
+
     ports:
-      - '6006:6006'
+      - '${STORYBOOK_PORT:-6006}:6006'
+
     command: npm run storybook

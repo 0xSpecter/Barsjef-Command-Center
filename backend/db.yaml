@@ -1,16 +1,19 @@
 services:
   db:
     image: postgres:18
+
     env_file:
-      - ../.env
-      - .env
+      - ../shared.env
+      - db.env
+
     volumes:
       - dbdata:/var/lib/postgresql
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 10s
-      retries: 10
+      interval: ${DB_HEALTHCHECK_INTERVAL:-10s}
+      timeout: ${DB_HEALTHCHECK_TIMEOUT:-10s}
+      retries: ${DB_HEALTHCHECK_RETRIES:-10}
 
 volumes:
   dbdata:

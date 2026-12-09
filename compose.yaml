@@ -2,5 +2,13 @@ name: tempnett
 
 include:
   - path: ./backend/db.yaml
+    env_file:
+      - ./shared.env
+      - ./backend/db.env
   - path: ./backend/backend.yaml
+    env_file:
+      - ./shared.env
+      - ./backend/backend.env
   - path: ./frontend/frontend.yaml
+    env_file:
+      - ./shared.env

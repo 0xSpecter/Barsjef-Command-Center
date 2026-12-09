@@ -4,7 +4,9 @@
 **/venv
 **/.venv
 .env
+*.env
 **/.history
 *.sqlite3
 Dockerfile
 .dockerignore
+.gitignore
