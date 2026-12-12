@@ -3,9 +3,9 @@ import type { Route } from "./+types/templates";
 import styles from "./templates.module.scss"
 import { templates } from "~/../email/templates"
 import MailDisplay from "~/components/MailDisplay/MailDisplay";
-import Search, { type Item } from "~/components/Search/Search";
 import { useState } from "react";
-import Filter from "~/components/Search/Filter";
+import Filter, { type Item } from "~/components/Search/Filter";
+import { href, Link } from "react-router";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -32,20 +32,25 @@ export default function Templates() {
                 />
                 <span> OwO </span>
             </section>
-            <section className={styles.templates}>
-                {filtered && filtered.map(({ label, value: { title, props, component: Template } }, i) => {
+            <ul className={styles.templates}>
+                {filtered && filtered.map(({ label, value: { slug, title, props, component: Template } }, i) => {
                     return (
-                        <div className={styles.template}>
-                            <MailDisplay
-                                key={title}
-                                title={title}
-                                mail={<Template {...props} />}
-                                scale={0.3}
-                            />
-                        </div>
+                        <li key={`${label}-${i}`}>
+                            <Link className={styles.template} to={href("/templates/:slug", { slug })}>
+                                <MailDisplay
+                                    className={styles.mail}
+                                    key={title}
+                                    title={title}
+                                    mail={<Template {...props} />}
+                                />
+                                <span className={styles.mailTitle}>
+                                    {title}
+                                </span>
+                            </Link>
+                        </li>
                     )
                 })}
-            </section>
+            </ul>
         </Page>
     )
 }

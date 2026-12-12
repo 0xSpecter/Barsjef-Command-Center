@@ -1,8 +1,10 @@
 import Page from "~/components/Page/Page";
+import { templates } from "~/../email/templates"
 import type { Route } from "./+types/send";
 import styles from "./send.module.scss"
 import Search, { type Item } from "~/components/Search/Search";
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import MailDisplay from "~/components/MailDisplay/MailDisplay";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -27,17 +29,27 @@ const toOptions: Item[] = [
     { label: "jeg.er.en.random.car@gmail.com" },
 ] as const
 
-const templateOptions: Item[] = [
-    { label: "Bli Hvit" },
-    { label: "BSF Regning" },
-    { label: "Signatur" },
-    { label: "Faktura" },
-] as const
+const templateOptions: Item[] = templates.map(temp => ({ label: temp.title, value: temp }))
 
 export default function Send() {
     const [from, setFrom] = useState<Item | null>(null)
     const [to, setTo] = useState<Item | null>(null)
     const [template, setTemplate] = useState<Item | null>(null)
+    const [mail, setMail] = useState<ReactNode | null>(null)
+
+    useEffect(() => {
+        if (template) {
+            const { title, props, component: Template } = template.value
+            setMail(
+                <MailDisplay className={styles.mail}
+                    title={title}
+                    mail={<Template {...props} />}
+                />
+            )
+        } else {
+            setMail(null)
+        }
+    }, [template])
 
     return (
         <Page className={styles.send}>
@@ -81,8 +93,8 @@ export default function Send() {
                         />
                     </div>
                 </div>
-                <div className={styles.mail}>
-                    mail
+                <div className={styles.mailContainer}>
+                    {mail && mail}
                 </div>
             </section>
         </Page>

@@ -5,16 +5,12 @@ import { renderEmail } from "~/../email/render";
 interface MailDisplayProps {
     title: string,
     mail: ReactElement,
-    width?: number,
-    scale?: number,
     className?: string,
 }
 
 export default function MailDisplay({
     title,
     mail,
-    width = 600,
-    scale = 1,
     className = "",
 }: MailDisplayProps) {
     const html = useMemo(() => renderEmail(mail), [mail]);
@@ -26,23 +22,14 @@ export default function MailDisplay({
         if (doc) setHeight(doc.documentElement.scrollHeight);
     };
 
-    // transform doesn't affect layout, so the wrapper takes the scaled size
     return (
-        <div
-            className={`${styles.mailDisplay} ${className}`}
-            style={{
-                width: width * scale,
-                height: height === undefined ? undefined : height * scale,
-            }}
-        >
+        <div className={`${styles.mailDisplay} ${className}`}>
             <iframe
                 className={styles.frame}
                 title={title}
                 srcDoc={html}
-                width={width}
                 height={height}
                 onLoad={fitContent}
-                style={{ transform: `scale(${scale})` }}
                 sandbox="allow-same-origin allow-popups"
             />
         </div>

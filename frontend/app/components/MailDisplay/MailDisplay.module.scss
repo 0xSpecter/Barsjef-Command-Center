@@ -1,14 +1,17 @@
 @use "constants" as *;
 
 .mailDisplay {
-  box-sizing: content-box;
-  overflow: hidden;
-  border: 2px solid;
-  background: white;
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  align-items: center;
 }
 
 .frame {
   display: block;
+  width: 100%;
+  background: transparent;
   border: none;
-  transform-origin: top left;
+  // Must match the mail's color-scheme meta, or the browser paints an opaque canvas
+  color-scheme: light;
 }

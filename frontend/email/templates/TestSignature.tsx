@@ -1,3 +1,4 @@
+import type { Props } from "."
 import { Mail, Link } from "../components"
 import { todoLink } from "../components/utils"
 
@@ -9,22 +10,43 @@ interface TestSignatureProps {
     gang: string,
 }
 
-export const props: TestSignatureProps = {
-    name: "Full name",
-    location: "Address",
-    sendOff: "Have a nice day",
-    section: "Web",
-    gang: "Mg",
-}
-
 export const templateTitle = "Test Signature"
 
+export const props: Props = {
+    name: {
+        label: "Name",
+        placeholder: "name",
+        default: 'Sigurd R Thornes',
+    },
+    location: {
+        label: "Location",
+        placeholder: "Sigurd Slembes veg 8B",
+        default: 'Elgeseter Gate 1',
+    },
+    section: {
+        label: "Section",
+        placeholder: "section",
+        default: 'Web',
+    },
+    gang: {
+        label: "Gang",
+        placeholder: "gang",
+        default: 'MG',
+    },
+    sendOff: {
+        label: "Send off",
+        placeholder: "Mvh",
+        default: 'Med vennlig rekehilsen',
+    },
+}
+
+
 export default function TestSignature({
-    name,
-    location,
-    sendOff,
-    section,
-    gang,
+    name = props.name.default,
+    location = props.location.default,
+    sendOff = props.sendOff.default,
+    section = props.section.default,
+    gang = props.gang.default,
 }: TestSignatureProps) {
     return (
         <Mail title="Test">

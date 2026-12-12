@@ -31,15 +31,46 @@
 
 .template {
   position: relative;
-  width: 10rem;
-  height: 10rem;
+  flex-shrink: 0;
 
-  background: mediumslateblue;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+
+  width: 20rem;
+  height: 20rem;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  border: 2px mediumslateblue solid;
+
+  cursor: pointer;
+
+  transition: scale 200ms ease-in-out;
+
+  &:hover {
+    scale: 1.02;
+  }
 }
 
 .mail {
   width: 100%;
-  min-height: 40rem;
-  height: fit-content;
-  background: #55aaee50;
+  height: 80%;
+  pointer-events: none;
+
+  filter: grayscale(100%) brightness(80%);
+}
+
+.mailTitle {
+  position: absolute;
+  width: 100%;
+  padding: 1rem 1rem;
+
+  font-size: 1.5rem;
+  font-family: var(--font-header);
+
+  background: linear-gradient(90deg, #000000DD, #00000022);
 }
