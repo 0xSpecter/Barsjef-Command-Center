@@ -1,0 +1,14 @@
+@use "constants" as *;
+
+.mailDisplay {
+  box-sizing: content-box;
+  overflow: hidden;
+  border: 2px solid;
+  background: white;
+}
+
+.frame {
+  display: block;
+  border: none;
+  transform-origin: top left;
+}

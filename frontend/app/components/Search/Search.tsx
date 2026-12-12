@@ -15,7 +15,7 @@ interface SearchProps {
     current: Item | null,
     setCurrent: Dispatch<SetStateAction<Item | null>>,
     items: Item[],
-    placeholder: string,
+    placeholder?: string,
 
     className?: string,
     styling?: SearchStyling,

@@ -1,11 +1,19 @@
 import type { ComponentType } from "react"
 
-const modules = import.meta.glob<ComponentType>("./*.tsx", {
-    eager: true,
-    import: "default",
-})
+interface TemplateModule {
+    templateTitle: string,
+    props: Record<string, any>,
+    default: ComponentType<any>,
+}
 
-export const templates = Object.entries(modules).map(([path, component]) => ({
-    name: path.slice(2, -4),   // "./Test.tsx" → "Test"
+const modules = import.meta.glob<TemplateModule>("./*.tsx", { eager: true })
+
+export const templates = Object.values(modules).map(({
+    templateTitle,
+    props,
+    default: component,
+}) => ({
+    title: templateTitle,
+    props,
     component,
 }))

@@ -1,10 +1,20 @@
 @use "constants" as *;
 @use "mixins" as *;
 
+// only for testing, not valid for real email
 .test-container {
-  background: #333;
-  color: #ddd;
-  padding: 1rem;
-  font-size: 2rem;
-  font-style: italic;
+  background: #555;
+  color: #eee;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.test-signature {
+  @extend .test-container;
+}
+
+.test-bli-hvit {
+  @extend .test-container;
 }
