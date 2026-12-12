@@ -1,9 +1,9 @@
 import Page from "~/components/Page/Page";
-import { templates } from "~/../email/templates"
+import { templates, type Props } from "~/../email/templates"
 import type { Route } from "./+types/send";
 import styles from "./send.module.scss"
 import Search, { type Item } from "~/components/Search/Search";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import MailDisplay from "~/components/MailDisplay/MailDisplay";
 
 export function meta({ }: Route.MetaArgs) {
@@ -35,20 +35,18 @@ export default function Send() {
     const [from, setFrom] = useState<Item | null>(null)
     const [to, setTo] = useState<Item | null>(null)
     const [template, setTemplate] = useState<Item | null>(null)
-    const [mail, setMail] = useState<ReactNode | null>(null)
+
+    const [Mail, setMail] = useState<ComponentType<any> | null>(null)
+    const [title, setTitle] = useState<string>("")
+    const [props, setProps] = useState<Props>({})
 
     useEffect(() => {
-        if (template) {
-            const { title, props, component: Template } = template.value
-            setMail(
-                <MailDisplay className={styles.mail}
-                    title={title}
-                    mail={<Template {...props} />}
-                />
-            )
-        } else {
-            setMail(null)
-        }
+        if (!template) return
+        const { title, props, component: Template } = template.value
+
+        setTitle(title)
+        setProps(props)
+        setMail(() => Template)
     }, [template])
 
     return (
@@ -78,6 +76,26 @@ export default function Send() {
                         placeholder="To"
                     />
                 </div>
+                {props && Object.entries(props).map(([key, { label, default: value, placeholder }], i) => {
+                    return (
+                        <div className={styles.optionContainer}
+                            key={`${key}-${i}`}
+                        >
+                            <span className={styles.optionLabel}>
+                                {label}
+                            </span>
+                            <input type="text"
+                                value={value}
+                                placeholder={placeholder}
+                                onChange={event => setProps(p => ({
+                                    ...p,
+                                    [key]: { ...p[key], default: event.target.value },
+                                }))}
+                            />
+                        </div>
+                    )
+                })
+                }
             </section>
             <section className={styles.content}>
                 <div className={styles.selectTemplate}>
@@ -94,7 +112,13 @@ export default function Send() {
                     </div>
                 </div>
                 <div className={styles.mailContainer}>
-                    {mail && mail}
+                    {Mail && props && title &&
+                        <MailDisplay className={styles.mail}
+                            title={title}
+                            props={props}
+                            Mail={Mail}
+                        />
+                    }
                 </div>
             </section>
         </Page>

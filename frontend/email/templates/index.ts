@@ -8,7 +8,7 @@ interface Prop {
 
 export type Props = Record<string, Prop>;
 
-export interface TemplateModule {
+interface TemplateModule {
     templateTitle: string,
     props: Props,
     default: ComponentType<any>,

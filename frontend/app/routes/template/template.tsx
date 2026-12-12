@@ -19,7 +19,7 @@ export default function Template({ params }: Route.ComponentProps) {
     const template = findTemplate(params.slug)
     if (!template) return <NotFound />
 
-    const { title, props, component: Mail } = template
+    const { title, props, component } = template
     return (
         <Page className={styles.container}>
             <h1 className={styles.title}>
@@ -28,7 +28,8 @@ export default function Template({ params }: Route.ComponentProps) {
             <MailDisplay
                 className={styles.mail}
                 title={title}
-                mail={<Mail {...props} />}
+                props={props}
+                Mail={component}
             />
         </Page>
     )

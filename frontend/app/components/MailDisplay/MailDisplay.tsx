@@ -1,19 +1,27 @@
-import { useMemo, useState, type ReactElement, type SyntheticEvent } from "react";
+import { useMemo, useState, type ComponentType, type ReactElement, type SyntheticEvent } from "react";
 import styles from "./MailDisplay.module.scss";
 import { renderEmail } from "~/../email/render";
+import type { Props } from "../../../email/templates";
 
 interface MailDisplayProps {
     title: string,
-    mail: ReactElement,
+    props: Props,
+    Mail: ComponentType<any>,
+
     className?: string,
 }
 
 export default function MailDisplay({
     title,
-    mail,
+    props,
+    Mail,
+
     className = "",
 }: MailDisplayProps) {
-    const html = useMemo(() => renderEmail(mail), [mail]);
+    const html = useMemo(() => {
+        const ps = Object.fromEntries(Object.entries(props).map(([key, value]) => [key, value.default]))
+        return renderEmail(<Mail {...ps} />)
+    }, [Mail, props]);
     const [height, setHeight] = useState<number>();
 
     // Grow the iframe to fit the mail, so it never scrolls on its own

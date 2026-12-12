@@ -12,7 +12,8 @@ const meta = {
     },
     args: {
         title: first.title,
-        mail: <first.component {...first.props} />,
+        props: first.props,
+        Mail: first.component,
     },
 } satisfies Meta<typeof MailDisplay>;
 

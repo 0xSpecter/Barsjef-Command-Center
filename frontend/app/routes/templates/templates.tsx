@@ -41,7 +41,8 @@ export default function Templates() {
                                     className={styles.mail}
                                     key={title}
                                     title={title}
-                                    mail={<Template {...props} />}
+                                    props={props}
+                                    Mail={Template}
                                 />
                                 <span className={styles.mailTitle}>
                                     {title}
