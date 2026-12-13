@@ -16,37 +16,37 @@ export const props: Props = {
     name: {
         label: "Name",
         placeholder: "name",
-        default: 'Sigurd R Thornes',
+        value: 'Sigurd R Thornes',
     },
     location: {
         label: "Location",
         placeholder: "Sigurd Slembes veg 8B",
-        default: 'Elgeseter Gate 1',
+        value: 'Elgeseter Gate 1',
     },
     section: {
         label: "Section",
         placeholder: "section",
-        default: 'Web',
+        value: 'Web',
     },
     gang: {
         label: "Gang",
         placeholder: "gang",
-        default: 'MG',
+        value: 'MG',
     },
     sendOff: {
         label: "Send off",
         placeholder: "Mvh",
-        default: 'Med vennlig rekehilsen',
+        value: 'Med vennlig rekehilsen',
     },
 }
 
 
 export default function TestSignature({
-    name = props.name.default,
-    location = props.location.default,
-    sendOff = props.sendOff.default,
-    section = props.section.default,
-    gang = props.gang.default,
+    name = props.name.value,
+    location = props.location.value,
+    sendOff = props.sendOff.value,
+    section = props.section.value,
+    gang = props.gang.value,
 }: TestSignatureProps) {
     return (
         <Mail title="Test">

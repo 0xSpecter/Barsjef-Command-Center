@@ -139,7 +139,7 @@ COPY . /app
 
 # ENTRYPOINT: The script that always runs when container starts
 # This typically handles environment setup, database checks, etc.
-# ENTRYPOINT ["/app/entrypoint.sh"]
+ENTRYPOINT ["/app/entrypoint.sh"]
 
 # CMD: Default command (can be overridden with docker run)
 # Starts the Django development server on all interfaces (0.0.0.0)

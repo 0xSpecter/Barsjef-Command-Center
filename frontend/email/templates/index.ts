@@ -3,7 +3,7 @@ import type { ComponentType } from "react"
 interface Prop {
     label: string,
     placeholder: string,
-    default: any,
+    value: any,
 }
 
 export type Props = Record<string, Prop>;

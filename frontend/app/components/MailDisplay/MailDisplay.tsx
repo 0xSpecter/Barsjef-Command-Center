@@ -19,7 +19,7 @@ export default function MailDisplay({
     className = "",
 }: MailDisplayProps) {
     const html = useMemo(() => {
-        const ps = Object.fromEntries(Object.entries(props).map(([key, value]) => [key, value.default]))
+        const ps = Object.fromEntries(Object.entries(props).map(([key, prop]) => [key, prop.value]))
         return renderEmail(<Mail {...ps} />)
     }, [Mail, props]);
     const [height, setHeight] = useState<number>();

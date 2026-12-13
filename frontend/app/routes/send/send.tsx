@@ -76,7 +76,7 @@ export default function Send() {
                         placeholder="To"
                     />
                 </div>
-                {props && Object.entries(props).map(([key, { label, default: value, placeholder }], i) => {
+                {props && Object.entries(props).map(([key, { label, value, placeholder }], i) => {
                     return (
                         <div className={styles.optionContainer}
                             key={`${key}-${i}`}
@@ -89,7 +89,7 @@ export default function Send() {
                                 placeholder={placeholder}
                                 onChange={event => setProps(p => ({
                                     ...p,
-                                    [key]: { ...p[key], default: event.target.value },
+                                    [key]: { ...p[key], value: event.target.value },
                                 }))}
                             />
                         </div>
