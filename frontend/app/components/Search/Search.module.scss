@@ -13,6 +13,17 @@
   @include basic-variants;
   @include basic-rounded;
   @include basic-shadows;
+
+  transition: border 200ms ease-in-out, filter 200ms ease-in-out;
+
+  &:hover {
+    filter: brightness(110%);
+  }
+
+  &:focus-within {
+    z-index: 1000;
+    filter: brightness(110%);
+  }
 }
 
 .input {
