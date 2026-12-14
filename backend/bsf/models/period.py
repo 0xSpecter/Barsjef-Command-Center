@@ -25,4 +25,6 @@ class Period(Model):
         ]
 
     def __str__(self):
+        if self.name:
+            return f"{self.name}"
         return f"{self.start} - {self.end}"

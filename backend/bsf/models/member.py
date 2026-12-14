@@ -1,11 +1,12 @@
 from typing import Final
 
 from django.db.models import CASCADE, CharField, ForeignKey, Model, UniqueConstraint
-from .bar import Bar
+
+from .gang import Gang
 
 
 class Member(Model):
-    bar = ForeignKey(Bar, on_delete=CASCADE)
+    gang = ForeignKey(Gang, on_delete=CASCADE)
 
     first_name = CharField(max_length=50)
     middle_name = CharField(max_length=50, blank=True)

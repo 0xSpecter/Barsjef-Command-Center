@@ -9,14 +9,14 @@ from django.db.models import (
     UniqueConstraint,
 )
 
-from .bar import Bar
 from .period import Period
+from .gang import Gang
 
 
 class Invoice(Model):
     name = CharField(max_length=100, blank=True)
 
-    bar = ForeignKey(Bar, on_delete=CASCADE)
+    gang = ForeignKey(Gang, on_delete=CASCADE)
     period = ForeignKey(Period, on_delete=CASCADE)
 
     sent = BooleanField(default=False)
@@ -24,7 +24,7 @@ class Invoice(Model):
     class Meta:
         constraints: Final = [
             UniqueConstraint(
-                fields=["bar", "period"], name="single_invoice_per_bar_each_period"
+                fields=["gang", "period"], name="single_invoice_per_bar_each_period"
             ),
         ]
 
