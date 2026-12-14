@@ -1,4 +1,6 @@
-from django.db.models import CASCADE, CharField, ForeignKey, Model
+from typing import Final
+
+from django.db.models import CASCADE, CharField, ForeignKey, Model, UniqueConstraint
 from .bar import Bar
 
 
@@ -9,6 +11,14 @@ class Member(Model):
     middle_name = CharField(max_length=50, blank=True)
     last_name = CharField(max_length=50, blank=True)
     nickname = CharField(max_length=50, blank=True)
+
+    class Meta:
+        constraints: Final = [
+            UniqueConstraint(
+                fields=["first_name", "middle_name", "last_name"],
+                name="member_no_duplicate_names",
+            ),
+        ]
 
     def __str__(self):
         name = " ".join(

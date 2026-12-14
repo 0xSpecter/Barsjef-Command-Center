@@ -1,9 +1,12 @@
+from typing import Final
+
 from django.db.models import (
     CASCADE,
     BooleanField,
     CharField,
     ForeignKey,
     Model,
+    UniqueConstraint,
 )
 
 from .bar import Bar
@@ -17,6 +20,13 @@ class Invoice(Model):
     period = ForeignKey(Period, on_delete=CASCADE)
 
     sent = BooleanField(default=False)
+
+    class Meta:
+        constraints: Final = [
+            UniqueConstraint(
+                fields=["bar", "period"], name="single_invoice_per_bar_each_period"
+            ),
+        ]
 
     def __str__(self):
         return f"Invoice to {self.bar}\nIn period: {self.period}"

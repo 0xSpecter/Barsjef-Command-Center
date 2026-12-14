@@ -1,4 +1,4 @@
-from .views import Bar, Member, Ledger, Claim, Invoice, Period
+from .models import Bar, Member, Ledger, Claim, Invoice, Period
 from django.contrib import admin
 
 # Register your models here.
