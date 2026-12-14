@@ -1,28 +1,53 @@
+# Extensions ---
+
+x-develop: &develop
+  watch:
+    - action: sync+restart
+      path: .
+      target: /app
+      ignore:
+        - node_modules/
+        - .react-router/
+
+    - action: rebuild
+      path: package.json
+    - action: rebuild
+      path: package-lock.json
+    - action: rebuild
+      path: Dockerfile
+    - action: rebuild
+      path: frontend.env
+    - action: rebuild
+      path: ../shared.env
+
+x-env_file: &env_file
+  - ../shared.env
+  - frontend.env
+
+x-depends_on: &depends_on
+  backend:
+    condition: service_healthy
+
+x-common: &common
+  build: 
+    context: .
+    args:
+      NODE_VERSION: ${NODE_VERSION:-26}
+      NPM_UPDATE_WARNING: ${NPM_UPDATE_WARNING:-false}
+
+  image: tempnett-frontend
+
+  env_file: *env_file
+
+  develop: *develop
+
+  depends_on: *depends_on
+
+# Services ---
+
 services:
   frontend:
-    build: .
-
-    image: tempnett-frontend
-
-    env_file:
-      - ../shared.env
-      - frontend.env
-
-    develop:
-      watch:
-        - action: sync+restart
-          path: .
-          target: /app
-          ignore:
-            - node_modules/
-        - action: rebuild
-          path: package.json
-        - action: rebuild
-          path: package-lock.json
-
-    depends_on:
-      backend:
-        condition: service_healthy
+    <<: *common
 
     ports:
       - '${WEBSITE_PORT:-3000}:3000'
@@ -30,25 +55,7 @@ services:
     command: npm run dev
 
   storybook:
-    build: .
-
-    image: tempnett-frontend
-
-    env_file:
-      - ../shared.env
-      - frontend.env
-
-    develop:
-      watch:
-        - action: sync+restart
-          path: .
-          target: /app
-          ignore:
-            - node_modules/
-        - action: rebuild
-          path: package.json
-        - action: rebuild
-          path: package-lock.json
+    <<: *common
 
     ports:
       - '${STORYBOOK_PORT:-6006}:6006'

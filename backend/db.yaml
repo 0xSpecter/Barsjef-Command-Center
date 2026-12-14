@@ -11,9 +11,11 @@ services:
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: ${DB_HEALTHCHECK_INTERVAL:-10s}
-      timeout: ${DB_HEALTHCHECK_TIMEOUT:-10s}
-      retries: ${DB_HEALTHCHECK_RETRIES:-10}
+      interval: ${DB_HEALTHCHECK_INTERVAL:-${HEALTHCHECK_INTERVAL:-30s}}
+      timeout: ${DB_HEALTHCHECK_TIMEOUT:-${HEALTHCHECK_TIMEOUT:-15s}}
+      retries: ${DB_HEALTHCHECK_RETRIES:-${HEALTHCHECK_RETRIES:-3}}
+      start_period: ${DB_HEALTHCHECK_START_PERIOD:-${HEALTHCHECK_START_PERIOD:-30s}}
+      start_interval: ${DB_HEALTHCHECK_START_INTERVAL:-${HEALTHCHECK_START_INTERVAL:-5s}}
 
 volumes:
   dbdata:

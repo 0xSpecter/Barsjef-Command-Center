@@ -1,9 +1,11 @@
-# =============================================================================
-# STAGE 1: DEPENDENCIES
-# Purpose: Install heavy build tools and compile Python packages
-# This stage contains tools we need to BUILD but not to RUN the application
-# =============================================================================
-FROM python:3.13-slim-trixie AS dependencies
+##################################
+#         Build arguments        #
+##################################
+# Declared before the first FROM so every stage's FROM line can use them.
+# Both stages MUST use the same Python, since the venv built in the first
+# stage is copied into the second.
+ARG PYTHON_VERSION=3.13
+ARG UV_VERSION=0.9.11
 
 ##################################
 #       uv: package manager      #
@@ -11,7 +13,17 @@ FROM python:3.13-slim-trixie AS dependencies
 # uv replaces pip + poetry + pyenv + virtualenv. We copy the static uv/uvx
 # binaries from Astral's published image instead of installing via pip.
 # https://docs.astral.sh/uv/guides/integration/docker/
-COPY --from=ghcr.io/astral-sh/uv:0.9.11 /uv /uvx /bin/
+# Named stage so both stages below can `COPY --from=uv` (args don't expand reliably in --from).
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
+
+# =============================================================================
+# STAGE 1: DEPENDENCIES
+# Purpose: Install heavy build tools and compile Python packages
+# This stage contains tools we need to BUILD but not to RUN the application
+# =============================================================================
+FROM python:${PYTHON_VERSION}-slim-trixie AS dependencies
+
+COPY --from=uv /uv /uvx /bin/
 
 ##################################
 #     Environment variables      #
@@ -73,10 +85,10 @@ RUN uv sync --frozen --no-install-project
 # Purpose: Create the runtime environment with only what's needed to RUN
 # This stage will be much smaller as it excludes build tools
 # =============================================================================
-FROM python:3.13-slim-trixie AS final
+FROM python:${PYTHON_VERSION}-slim-trixie AS final
 
 # Copy the uv binaries so `uv run ...` works at runtime (used by entrypoint/CMD/aliases).
-COPY --from=ghcr.io/astral-sh/uv:0.9.11 /uv /uvx /bin/
+COPY --from=uv /uv /uvx /bin/
 
 ##################################
 #         Exposed ports          #
