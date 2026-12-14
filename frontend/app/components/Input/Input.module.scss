@@ -1,0 +1,43 @@
+@use "constants" as *;
+
+.container {
+  border: 2px solid;
+
+  width: 100%;
+
+  padding: .5rem .5rem;
+
+  @include basic-colors;
+  @include basic-variants;
+  @include basic-rounded;
+  @include basic-shadows;
+  @include basic-texts;
+
+  transition: border 200ms ease-in-out, filter 200ms ease-in-out;
+
+  &:hover,
+  &:focus-within {
+    filter: brightness(110%);
+  }
+
+  &:has(.input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.input {
+  appearance: none;
+  outline: none;
+  border: none;
+  background: none;
+  width: 100%;
+  height: 100%;
+
+  font: inherit;
+  color: inherit;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}

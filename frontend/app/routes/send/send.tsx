@@ -5,6 +5,7 @@ import styles from "./send.module.scss"
 import Search, { type Item } from "~/components/Search/Search";
 import { useEffect, useState, type ComponentType } from "react";
 import MailDisplay from "~/components/MailDisplay/MailDisplay";
+import Input from "~/components/Input/Input";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -84,18 +85,26 @@ export default function Send() {
                             <span className={styles.optionLabel}>
                                 {label}
                             </span>
-                            <input type="text"
+                            <Input
                                 value={value}
                                 placeholder={placeholder}
-                                onChange={event => setProps(p => ({
+                                onChange={value => setProps(p => ({
                                     ...p,
-                                    [key]: { ...p[key], value: event.target.value },
+                                    [key]: { ...p[key], value },
                                 }))}
                             />
                         </div>
                     )
                 })
                 }
+                <div className={styles.sendActions}>
+                    <button className={styles.sendButton}>
+                        SEND
+                    </button>
+                    <button className={styles.otherButton}>
+                        X
+                    </button>
+                </div>
             </section>
             <section className={styles.content}>
                 <div className={styles.selectTemplate}>

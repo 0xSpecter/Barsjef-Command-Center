@@ -30,7 +30,7 @@ class Migration(migrations.Migration):
                 ('props', models.JSONField(blank=True, default=dict)),
                 ('to_address', models.EmailField(max_length=254)),
                 ('from_address', models.EmailField(max_length=254)),
-                ('build_template', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='Emails', to='tempnett.template')),
+                ('build_template', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='Emails', to='mail.template')),
             ],
         ),
     ]

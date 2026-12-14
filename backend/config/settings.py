@@ -34,7 +34,9 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    "tempnett.apps.TempnettConfig",
+    "config",
+    "mail.apps.MailConfig",
+    "bsf.apps.BsfConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
