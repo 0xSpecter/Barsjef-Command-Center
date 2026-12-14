@@ -23,5 +23,6 @@ from . import views
 urlpatterns = [
     path("health/", views.health, name="health"),
     path("admin/", admin.site.urls),
-    path("", include("tempnett.urls")),
+    path("tempnett/", include("tempnett.urls")),
+    path("", views.index, name="index"),
 ]
