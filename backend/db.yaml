@@ -17,5 +17,8 @@ services:
       start_period: ${DB_HEALTHCHECK_START_PERIOD:-${HEALTHCHECK_START_PERIOD:-30s}}
       start_interval: ${DB_HEALTHCHECK_START_INTERVAL:-${HEALTHCHECK_START_INTERVAL:-5s}}
 
+    ports:
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
+
 volumes:
   dbdata:

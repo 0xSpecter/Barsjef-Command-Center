@@ -19,7 +19,7 @@ services:
 
     develop:
       watch:
-        - action: sync+restart
+        - action: sync
           path: .
           target: /app
           ignore:
