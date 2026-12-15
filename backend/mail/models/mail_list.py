@@ -1,5 +1,5 @@
 from django.db.models import (
-    SET_NULL,
+    PROTECT,
     CharField,
     ForeignKey,
     ManyToManyField,
@@ -10,11 +10,14 @@ from .mail_address import MailAddress
 
 
 class MailList(Model):
+    """A mailing list of multiple mail addresses that can be used as a to address"""
+
     title = CharField(max_length=100, unique=True)
 
     single = ForeignKey(
         MailAddress,
-        on_delete=SET_NULL,
+        verbose_name="single address",
+        on_delete=PROTECT,
         blank=True,
         null=True,
         related_name="single_lists",

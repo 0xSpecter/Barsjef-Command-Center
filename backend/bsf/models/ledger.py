@@ -7,6 +7,8 @@ from .period import Period
 
 
 class Ledger(Model):
+    """A member's ledger for a given period"""
+
     owner = ForeignKey(Member, on_delete=CASCADE)
     period = ForeignKey(Period, on_delete=CASCADE)
 

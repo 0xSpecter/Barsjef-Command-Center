@@ -1,25 +1,40 @@
 from typing import Final
 
 from django.db.models import (
-    PROTECT,
-    Q,
     SET_NULL,
+    CharField,
     CheckConstraint,
+    DateTimeField,
     ForeignKey,
     JSONField,
     Model,
-    CharField,
+    Q,
 )
+from django.utils import timezone
 
-from .mail_list import MailList
 from .mail_address import MailAddress
+from .mail_list import MailList
 
 
 class Email(Model):
-    title = CharField(max_length=60)
+    """An email created from a template, sent to a mail list or a single address."""
+
+    title = CharField(max_length=100)
     props = JSONField(default=dict, blank=True)
 
-    address_list = ForeignKey(MailList, blank=True, null=True, on_delete=SET_NULL)
+    sent_at = DateTimeField(null=True, blank=True, editable=False)
+
+    @property
+    def sent(self) -> bool:
+        return self.sent_at is not None
+
+    address_list = ForeignKey(
+        MailList,
+        verbose_name="mail list",
+        blank=True,
+        null=True,
+        on_delete=SET_NULL,
+    )
     to_address = ForeignKey(
         MailAddress,
         blank=True,
@@ -28,11 +43,16 @@ class Email(Model):
         related_name="emails_received",
     )
     from_address = ForeignKey(
-        MailAddress, on_delete=PROTECT, related_name="emails_sent"
+        MailAddress,
+        blank=True,
+        null=True,
+        on_delete=SET_NULL,
+        related_name="emails_sent",
     )
 
     build_template = ForeignKey(
         "Template",
+        verbose_name="template",
         on_delete=SET_NULL,
         blank=True,
         null=True,
@@ -42,11 +62,17 @@ class Email(Model):
     class Meta:
         constraints: Final = [
             CheckConstraint(
-                condition=Q(address_list__isnull=False) | Q(to_address__isnull=False),
-                name="%(class)s_address_list_or_to_address",
-                violation_error_message="Fill in at least one of address_list and to_address.",
+                condition=Q(sent_at__isnull=False)
+                | Q(address_list__isnull=False)
+                | Q(to_address__isnull=False),
+                name="%(class)s_unsent_needs_recipient",
+                violation_error_message="An unsent email needs a mail list or to address.",
             ),
         ]
 
     def __str__(self):
         return f"{self.title}"
+
+    def mark_sent(self):
+        self.sent_at = timezone.now()
+        self.save(update_fields=["sent_at"])

@@ -6,6 +6,8 @@ from django.db.models import (
 
 
 class MailAddress(Model):
+    """A unique email address, can be controlled"""
+
     address = EmailField(unique=True)
 
     external = BooleanField(default=False)

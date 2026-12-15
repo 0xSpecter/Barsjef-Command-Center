@@ -6,6 +6,8 @@ from .gang import Gang
 
 
 class Member(Model):
+    """A member of a gang"""
+
     gang = ForeignKey(Gang, on_delete=CASCADE)
 
     first_name = CharField(max_length=50)

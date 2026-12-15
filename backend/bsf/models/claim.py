@@ -5,13 +5,16 @@ from django.db.models import (
     IntegerField,
     Model,
 )
+
 from .ledger import Ledger
 
 
 class Claim(Model):
+    """A transaction of 'kryss' on a members current period ledger"""
+
     ledger = ForeignKey(Ledger, on_delete=CASCADE)
 
-    value = IntegerField()
+    value = IntegerField(verbose_name="amount")
     comment = CharField(max_length=500, blank=True)
 
     def __str__(self):
