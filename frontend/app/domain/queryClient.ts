@@ -1,8 +1,9 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
+import type { KyError } from "ky";
 
 declare module "@tanstack/react-query" {
     interface Register {
-        defaultError: Error;
+        defaultError: KyError;
     }
 }
 
@@ -34,7 +35,7 @@ export const queryClient = new QueryClient({
             refetchOnReconnect: true,
             refetchOnMount: true,
 
-            retry: (failureCount, error) => {
+            retry: (failureCount, _error) => {
                 // if (error.response?.status === 404) {
                 //     return false;
                 // }

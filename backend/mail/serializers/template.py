@@ -1,14 +1,17 @@
 from typing import Final
 
-from rest_framework.serializers import HyperlinkedModelSerializer
+from rest_framework.serializers import ModelSerializer
 
 from ..models import Template
 
 
-class TemplateSerializer(HyperlinkedModelSerializer):
+class TemplateSerializer(ModelSerializer):
+    """Template serializer"""
+
     class Meta:
         model = Template
         fields: Final = [
+            "id",
             "title",
             "props",
             "default_to_list",

@@ -17,7 +17,18 @@ from .mail_list import MailList
 
 
 class Email(Model):
-    """An email created from a template, sent to a mail list or a single address."""
+    """
+    An email created from a template, sent to a mail list or a single address.
+    Fields:
+        - title
+        - props
+        - sent at
+        - sent
+        - address list
+        - to address
+        - from address
+        - build template
+    """
 
     title = CharField(max_length=100)
     props = JSONField(default=dict, blank=True)
