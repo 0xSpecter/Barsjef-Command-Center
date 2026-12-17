@@ -1,9 +1,9 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework import routers
 
 from . import views
 
-urlpatterns = [
-    path("", views.index, name="index"),
-    path("template/", views.get_template, name="get_template"),
-    path("email/", views.get_email, name="get_email"),
-]
+router = routers.DefaultRouter()
+router.register(r"templates", views.TemplateViewSet)
+
+urlpatterns = [path("", include(router.urls))]

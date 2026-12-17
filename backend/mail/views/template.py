@@ -1,5 +1,14 @@
-from django.http import HttpResponse
+from typing import Final
+
+from rest_framework import permissions, viewsets
+
+from mail.models import Template
+from mail.serializers import TemplateSerializer
 
 
-def get_template(request):
-    return HttpResponse("getter template")
+class TemplateViewSet(viewsets.ModelViewSet):
+    """Template api endpoint"""
+
+    queryset = Template.objects.all()
+    serializer_class = TemplateSerializer
+    permission_classes: Final = [permissions.IsAuthenticated]

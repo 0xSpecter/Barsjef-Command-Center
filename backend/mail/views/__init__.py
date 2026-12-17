@@ -1,5 +1,3 @@
-from .email import get_email
-from .index import index
-from .template import get_template
+from .template import TemplateViewSet
 
-__all__ = ["get_email", "get_template", "index"]
+__all__ = ["TemplateViewSet"]
